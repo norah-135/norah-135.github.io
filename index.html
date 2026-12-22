@@ -669,6 +669,32 @@
                     </div>
                 </div>
 
+                <!-- Project 6: Spark Edge AI -->
+                <div class="project-card" onclick="openModal('modal-spark')">
+                    <div class="project-img-wrapper" style="background: radial-gradient(circle at center, #102a24 0%, #070b14 100%);">
+                        <img class="project-img" src="spark_bg.png" alt="Spark Edge AI Acoustic Detector" onerror="this.onerror=null; this.src='spark_bg.jpg';">
+                        <span class="overlay-badge">Edge AI &amp; Audio</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-title">Spark – Real-Time Edge AI Acoustic Arc Fault Detector</div>
+                        <div class="project-desc">
+                            <ul>
+                                <li>Captured 16 kHz, 16-bit mono I2S audio via <strong>ESP32 + INMP441</strong> (32-bit DMA read with <code>&gt;&gt; 14</code> scaling) and automated dataset collection using <code>record_sparks.py</code>.</li>
+                                <li>Trained an <strong>Edge Impulse MFE</strong> quantized (int8) classifier for <code>NOISE</code> vs. <code>SPARK</code> with live diagnostic output over 921,600 baud Serial.</li>
+                                <li>Paired validation metrics with a live hardware proof video and cross-session / unseen-audio checks to guard against overfitting.</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Edge Impulse MFE</span>
+                            <span class="tag">ESP32 I2S</span>
+                            <span class="tag">INMP441</span>
+                            <span class="tag">Quantized int8</span>
+                            <span class="tag">Acoustic Sensing</span>
+                        </div>
+                        <div class="click-hint">Click to inspect live proof video, diagnostics &amp; dataset pipeline ↗</div>
+                    </div>
+                </div>
+
                 <!-- Project 5: Acoustic Clay -->
                 <div class="project-card" onclick="openModal('modal-acoustic-clay')">
                     <div class="project-img-wrapper" style="background: radial-gradient(circle at center, #291d14 0%, #070b14 100%);">
@@ -1263,6 +1289,66 @@
                         <span class="showcase-badge">3. Model Output</span>
                         <h4>Edge Impulse Classification Result</h4>
                         <p>Quantized (int8) MFCC classifier validation output: 94.7% overall accuracy, 0.11 loss (DRY 92.3%, WET 96.8%).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         MODAL 6: Spark Edge AI Deep Dive
+         ═══════════════════════════════════════ -->
+    <div id="modal-spark" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-spark')">&times;</button>
+            <h2 class="modal-title">Spark: Edge AI Acoustic Arc Fault Detector</h2>
+            <div class="subtitle">Live Hardware Proof, MFE Classification &amp; Overfitting Verification</div>
+
+            <div class="modal-section">
+                <h4>System Overview &amp; Signal Pipeline</h4>
+                <p>
+                    Real-time acoustic classification prototype running on an <strong>ESP32</strong> paired with an <strong>INMP441</strong> I2S microphone (16 kHz, 32-bit DMA chunks scaled to 16-bit) to distinguish electrical <code>SPARK</code> transients from background <code>NOISE</code>.
+                </p>
+                <ul>
+                    <li><strong>Data Collection (<code>record_sparks.py</code>):</strong> Records 1-second WAV segments per session (<code>session_id</code>) across varied noise sources (speech, typing, fan, clapping) and spark captures.</li>
+                    <li><strong>Edge Impulse Classifier:</strong> MFE feature extraction with a <code>Quantized (int8)</code> model (validation snapshot: 100.0% accuracy, 0.08 loss; noted alongside deployment target differences).</li>
+                    <li><strong>Diagnostic Firmware (<code>EspCode.ino</code>):</strong> Streams live per-class percentages over 921,600 baud Serial to verify real-time switching.</li>
+                </ul>
+            </div>
+
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-img-holder">
+                        <video class="showcase-video" autoplay loop muted playsinline controls preload="metadata">
+                            <source src="spark_proof.mp4" type="video/mp4">
+                            <source src="spark_proof.MOV" type="video/quicktime">
+                            <source src="spark_proof.mov" type="video/quicktime">
+                            Your browser cannot decode this video codec directly.
+                        </video>
+                        <div class="video-fallback-msg">
+                            If the video preview does not play automatically,
+                            <a href="spark_proof.mp4" target="_blank" download>click here to view / download the proof clip</a>.
+                        </div>
+                    </div>
+                    <div class="showcase-info">
+                        <span class="showcase-badge">Live Hardware Proof</span>
+                        <h4>Real-Time Spark Detection &amp; Recovery Recording</h4>
+                        <p>
+                            Demonstrates baseline <code>NOISE</code> stability, immediate transition to <code>SPARK</code> on activation, and return to baseline—used alongside unseen-sound and cross-session checks to rule out overfitting.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-img-holder">
+                        <img class="showcase-img" src="spark_training.png" alt="Edge Impulse Spark Training & Confusion Matrix" onerror="this.onerror=null; this.src='image_7a5274.png';">
+                    </div>
+                    <div class="showcase-info">
+                        <span class="showcase-badge">Model Snapshot</span>
+                        <h4>Edge Impulse Training &amp; Validation Matrix</h4>
+                        <p>
+                            Validation output kept in context as a PoC reference; paired with live Serial diagnostics and unseen-data testing rather than treated as standalone proof.
+                        </p>
                     </div>
                 </div>
             </div>
