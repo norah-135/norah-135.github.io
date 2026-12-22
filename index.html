@@ -681,6 +681,7 @@
                             <ul>
                                 <li>Captured 16 kHz, 16-bit mono I2S audio via <strong>ESP32 + INMP441</strong> (32-bit DMA read with <code>&gt;&gt; 14</code> scaling) and automated dataset collection using <code>record_sparks.py</code>.</li>
                                 <li>Trained an <strong>Edge Impulse MFE</strong> quantized (int8) classifier for <code>NOISE</code> vs. <code>SPARK</code> with live diagnostic output over 921,600 baud Serial.</li>
+                                <li>Built for <strong>critical environments</strong> (switchgear rooms, server racks, industrial enclosures) where arcing precedes smoke or heat, enabling instant local alerting without cloud dependency.</li>
                                 <li>Paired validation metrics with a live hardware proof video and cross-session / unseen-audio checks to guard against overfitting.</li>
                             </ul>
                         </div>
@@ -1302,7 +1303,17 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('modal-spark')">&times;</button>
             <h2 class="modal-title">Spark: Edge AI Acoustic Arc Fault Detector</h2>
-            <div class="subtitle">Live Hardware Proof, MFE Classification &amp; Overfitting Verification</div>
+            <div class="subtitle">Early Acoustic Arc-Fault Detection for Critical Infrastructure &amp; High-Risk Environments</div>
+
+            <div class="modal-section">
+                <h4>Problem Statement &amp; Target Environments</h4>
+                <p>
+                    In critical environments—such as electrical switchgear rooms, server racks, industrial enclosures, and storage facilities—electrical arcing and sparks often precede smoke or heat buildup. Traditional smoke or thermal detectors react only after combustion begins, while camera-based systems require line of sight and high bandwidth.
+                </p>
+                <p>
+                    <strong>Spark</strong> explores a low-cost, local <strong>Edge AI</strong> alternative that listens continuously for arc-fault acoustic signatures on the device itself, enabling immediate alerting without cloud dependency.
+                </p>
+            </div>
 
             <div class="modal-section">
                 <h4>System Overview &amp; Signal Pipeline</h4>
@@ -1397,4 +1408,4 @@
         }
     </script>
 </body>
-</html>
+</html
